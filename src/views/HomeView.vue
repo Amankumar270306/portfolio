@@ -142,27 +142,6 @@
           </div>
         </div>
 
-        <!-- Card 3: Aerospace Optimisation & Embedded AI -->
-        <div class="card interest-card">
-          <div class="interest-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-          </div>
-          <h3 class="interest-title">Aerospace Optimisation &amp; Embedded AI</h3>
-          <p class="interest-desc">
-            Investigating energy-efficient LiDAR mapping and sensor scheduling for battery-constrained UAVs within AVASYA Aerospace at IIT Madras, optimizing spatial density and flight endurance.
-          </p>
-          <div class="chips-container mt-4">
-            <span class="chip">LiDAR Mapping</span>
-            <span class="chip">Sensor Scheduling</span>
-            <span class="chip">Embedded AI</span>
-            <span class="chip">Power Management</span>
-          </div>
-        </div>
-
         <!-- Card 4: Geophysical Signal Processing & ML -->
         <div class="card interest-card">
           <div class="interest-icon-box">
@@ -338,6 +317,10 @@
               <span class="skill-name">Data Visualization</span>
               <span class="skill-sub">Matplotlib, Seaborn &amp; Dashboards</span>
             </div>
+            <div class="skill-pill-item">
+              <span class="skill-name">LangChain &amp; LangGraph</span>
+              <span class="skill-sub">Stateful Agentic Workflows &amp; Multi-Agent Systems</span>
+            </div>
           </div>
         </div>
 
@@ -408,14 +391,6 @@
               <span class="skill-name">Algorithm Design</span>
               <span class="skill-sub">Graph Optimization &amp; Dynamic Programming</span>
             </div>
-            <div class="skill-pill-item">
-              <span class="skill-name">Aerospace Optimisation</span>
-              <span class="skill-sub">LiDAR Sensor Scheduling &amp; Power Modeling</span>
-            </div>
-            <div class="skill-pill-item">
-              <span class="skill-name">Geophysical Signal Processing</span>
-              <span class="skill-sub">Magnetic Anomaly Detection &amp; Filtering</span>
-            </div>
           </div>
         </div>
       </div>
@@ -448,30 +423,6 @@
               <div>
                 <span class="explore-name">PyTorch</span>
                 <span class="explore-note">Deep learning architectures &amp; tensor computations</span>
-              </div>
-            </div>
-
-            <div class="explore-item">
-              <div class="explore-dot"></div>
-              <div>
-                <span class="explore-name">Embedded AI &amp; LiDAR Scheduling</span>
-                <span class="explore-note">Energy-efficient UAV sensor allocation &amp; battery trade-offs</span>
-              </div>
-            </div>
-
-            <div class="explore-item">
-              <div class="explore-dot"></div>
-              <div>
-                <span class="explore-name">Geophysical Anomaly Detection</span>
-                <span class="explore-note">ML signal filtering to isolate subterranean magnetic features</span>
-              </div>
-            </div>
-
-            <div class="explore-item">
-              <div class="explore-dot"></div>
-              <div>
-                <span class="explore-name">LangChain &amp; LangGraph</span>
-                <span class="explore-note">Stateful agentic workflows &amp; multi-agent architectures</span>
               </div>
             </div>
 
