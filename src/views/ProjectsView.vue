@@ -24,8 +24,19 @@
             <span class="external-icon">↗</span>
           </div>
 
-          <div class="project-image-box">
-            <img src="/jee_counselling.png" alt="JEE Counselling Platform - JoSAA and CSAB College Predictor &amp; Cut-off Analytics" width="1280" height="800" loading="lazy" />
+          <div class="project-image-box" :class="{ 'skeleton': !loadedImages.jee }">
+            <img
+              ref="jeeImgRef"
+              src="/jee_counselling.png"
+              alt="JEE Counselling Platform - JoSAA and CSAB College Predictor &amp; Cut-off Analytics"
+              width="1280"
+              height="800"
+              loading="lazy"
+              class="media-fade-img"
+              :class="{ 'is-loaded': loadedImages.jee }"
+              @load="loadedImages.jee = true"
+              @error="loadedImages.jee = true"
+            />
           </div>
 
           <div class="project-card-body">
@@ -64,8 +75,19 @@
             <span class="external-icon">↗</span>
           </div>
 
-          <div class="project-image-box">
-            <img src="/trek_management.png" alt="Trekking Management System - Flask, SQLite and REST API Web Application" width="1376" height="768" loading="lazy" />
+          <div class="project-image-box" :class="{ 'skeleton': !loadedImages.trek }">
+            <img
+              ref="trekImgRef"
+              src="/trek_management.png"
+              alt="Trekking Management System - Flask, SQLite and REST API Web Application"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="media-fade-img"
+              :class="{ 'is-loaded': loadedImages.trek }"
+              @load="loadedImages.trek = true"
+              @error="loadedImages.trek = true"
+            />
           </div>
 
           <div class="project-card-body">
@@ -186,6 +208,20 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue';
+
+const loadedImages = reactive({
+  jee: false,
+  trek: false
+});
+
+const jeeImgRef = ref<HTMLImageElement | null>(null);
+const trekImgRef = ref<HTMLImageElement | null>(null);
+
+onMounted(() => {
+  if (jeeImgRef.value?.complete) loadedImages.jee = true;
+  if (trekImgRef.value?.complete) loadedImages.trek = true;
+});
 </script>
 
 <style scoped>
@@ -270,6 +306,19 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0d0d0d;
+}
+
+.project-image-box.skeleton {
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    #141414 0%,
+    #222222 38%,
+    rgba(212, 175, 55, 0.08) 50%,
+    #222222 62%,
+    #141414 100%
+  );
+  background-size: 220% 100%;
 }
 
 .project-image-box img {

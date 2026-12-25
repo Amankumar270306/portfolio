@@ -17,7 +17,7 @@
           </h1>
 
           <p class="hero-bio animate-fade-up delay-200" v-fade-up>
-            Welcome to the official developer portfolio of <strong>Aman Kumar</strong> (also known as <strong>Aman Kumar Pro</strong>), an undergraduate student pursuing a <strong>BS in Data Science and Applications</strong> at the <strong>Indian Institute of Technology Madras (IITM)</strong>. Combining mathematical rigor, machine learning, systems architecture, and open-source development to engineer reliable computational models, full-stack software architectures, and data-driven solutions.
+            Welcome to the official developer portfolio of <strong>Aman Kumar</strong>, an undergraduate student pursuing a <strong>BS in Data Science and Applications</strong> at the <strong>Indian Institute of Technology Madras (IITM)</strong>. Combining mathematical rigor, machine learning, systems architecture, and open-source development to engineer reliable computational models, full-stack software architectures, and data-driven solutions.
           </p>
 
           <div class="hero-ctas animate-fade-up delay-300" v-fade-up>
@@ -38,14 +38,18 @@
             <div class="photo-corner top-right"></div>
             <div class="photo-corner bottom-left"></div>
             <div class="photo-corner bottom-right"></div>
-            <div class="photo-inner-box">
+            <div class="photo-inner-box" :class="{ 'skeleton': !isPortraitLoaded }">
               <img 
+                ref="portraitRef"
                 src="/photo.png" 
                 alt="Aman Kumar - Data Science and Software Engineering Student at IIT Madras" 
-                class="hero-portrait"
+                class="hero-portrait media-fade-img"
+                :class="{ 'is-loaded': isPortraitLoaded }"
                 width="1856"
                 height="2262"
                 fetchpriority="high"
+                @load="isPortraitLoaded = true"
+                @error="isPortraitLoaded = true"
               />
             </div>
           </div>
@@ -568,6 +572,16 @@
 
 <script setup lang="ts">
 // About / Home Page
+import { onMounted, ref } from 'vue';
+
+const isPortraitLoaded = ref(false);
+const portraitRef = ref<HTMLImageElement | null>(null);
+
+onMounted(() => {
+  if (portraitRef.value?.complete) {
+    isPortraitLoaded.value = true;
+  }
+});
 </script>
 
 <style scoped>
@@ -703,9 +717,22 @@
 .photo-inner-box {
   position: relative;
   overflow: hidden;
+  width: min(380px, 75vw);
   max-width: 380px;
+  aspect-ratio: 1856 / 2262;
   background: #1a1a1a;
   border: 1px solid var(--border-dark);
+}
+.photo-inner-box.skeleton {
+  background: linear-gradient(
+    90deg,
+    #1a1a1a 0%,
+    #242424 38%,
+    rgba(212, 175, 55, 0.08) 50%,
+    #242424 62%,
+    #1a1a1a 100%
+  );
+  background-size: 220% 100%;
 }
 .hero-portrait {
   width: 100%;

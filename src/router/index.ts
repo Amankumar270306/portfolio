@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '../views/HomeView.vue';
 import { updateSeo, routeSeoMap } from '../utils/seo';
+import { startRouteLoading, finishRouteLoading } from '../composables/useRouteLoading';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -65,14 +66,26 @@ const router = createRouter({
       meta: { seo: routeSeoMap.notFound }
     }
   ],
-  scrollBehavior() {
-    return { top: 0 };
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition;
+    }
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' };
+    }
+    return { top: 0, left: 0, behavior: 'instant' };
   }
 });
 
-router.beforeEach((_to, _from, next) => {
+let hasCompletedInitialLoad = false;
+
+router.beforeEach((to, from, next) => {
   document.body.classList.add('theme-dark');
   document.body.classList.remove('theme-light');
+
+  if (hasCompletedInitialLoad && to.path !== from.path) {
+    startRouteLoading(to.name);
+  }
   next();
 });
 
@@ -81,6 +94,16 @@ router.afterEach((to) => {
     ? (to.meta.seo as typeof routeSeoMap.home)
     : routeSeoMap.home;
   updateSeo(seoConfig);
+
+  if (hasCompletedInitialLoad) {
+    finishRouteLoading();
+  } else {
+    hasCompletedInitialLoad = true;
+  }
+});
+
+router.onError(() => {
+  finishRouteLoading();
 });
 
 export default router;

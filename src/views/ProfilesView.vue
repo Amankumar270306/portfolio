@@ -76,31 +76,36 @@
           <div class="score-card-section mb-6">
             <div class="score-meta-top">
               <div class="score-live-tag">
-                <span class="live-dot" :class="{ 'pulsing': profiles.codeforces.isLive }"></span>
-                <span class="live-text">{{ profiles.codeforces.isLive ? 'LIVE RATING' : (profiles.codeforces.isLoading ? 'SYNCING...' : 'RATING') }}</span>
+                <span class="live-dot" :class="{ 'pulsing': profiles.codeforces.isLive && !profiles.codeforces.isLoading }"></span>
+                <span class="live-text">{{ profiles.codeforces.isLoading ? 'SYNCING...' : (profiles.codeforces.isLive ? 'LIVE RATING' : 'RATING') }}</span>
               </div>
-              <span class="rank-pill" :style="{ borderColor: profiles.codeforces.rankColor, color: profiles.codeforces.rankColor }">
+              <span v-if="profiles.codeforces.isLoading" class="skeleton skeleton-pill sk-rank-pill"></span>
+              <span v-else class="rank-pill" :style="{ borderColor: profiles.codeforces.rankColor, color: profiles.codeforces.rankColor }">
                 {{ profiles.codeforces.rank }}
               </span>
             </div>
 
             <div class="score-value-display">
-              <div class="score-number">{{ profiles.codeforces.rating }}</div>
+              <div v-if="profiles.codeforces.isLoading" class="skeleton sk-score-value"></div>
+              <div v-else class="score-number">{{ profiles.codeforces.rating }}</div>
               <div class="score-sub-label">CURRENT RATING</div>
             </div>
 
             <div class="score-submetrics">
               <div class="submetric-item">
                 <span class="submetric-label">MAX RATING</span>
-                <span class="submetric-value">{{ profiles.codeforces.maxRating }}</span>
+                <span v-if="profiles.codeforces.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.codeforces.maxRating }}</span>
               </div>
               <div class="submetric-item">
                 <span class="submetric-label">RANK</span>
-                <span class="submetric-value">{{ profiles.codeforces.rank }}</span>
+                <span v-if="profiles.codeforces.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.codeforces.rank }}</span>
               </div>
               <div class="submetric-item">
                 <span class="submetric-label">STATUS</span>
-                <span class="submetric-value">{{ profiles.codeforces.thirdMetric.val }}</span>
+                <span v-if="profiles.codeforces.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.codeforces.thirdMetric.val }}</span>
               </div>
             </div>
           </div>
@@ -149,31 +154,36 @@
           <div class="score-card-section mb-6">
             <div class="score-meta-top">
               <div class="score-live-tag">
-                <span class="live-dot" :class="{ 'pulsing': profiles.codechef.isLive }"></span>
-                <span class="live-text">{{ profiles.codechef.isLive ? 'LIVE RATING' : (profiles.codechef.isLoading ? 'SYNCING...' : 'RATING') }}</span>
+                <span class="live-dot" :class="{ 'pulsing': profiles.codechef.isLive && !profiles.codechef.isLoading }"></span>
+                <span class="live-text">{{ profiles.codechef.isLoading ? 'SYNCING...' : (profiles.codechef.isLive ? 'LIVE RATING' : 'RATING') }}</span>
               </div>
-              <span class="rank-pill" :style="{ borderColor: profiles.codechef.rankColor, color: profiles.codechef.rankColor }">
+              <span v-if="profiles.codechef.isLoading" class="skeleton skeleton-pill sk-rank-pill"></span>
+              <span v-else class="rank-pill" :style="{ borderColor: profiles.codechef.rankColor, color: profiles.codechef.rankColor }">
                 {{ profiles.codechef.rank }}
               </span>
             </div>
 
             <div class="score-value-display">
-              <div class="score-number">{{ profiles.codechef.rating }}</div>
+              <div v-if="profiles.codechef.isLoading" class="skeleton sk-score-value"></div>
+              <div v-else class="score-number">{{ profiles.codechef.rating }}</div>
               <div class="score-sub-label">CURRENT RATING</div>
             </div>
 
             <div class="score-submetrics">
               <div class="submetric-item">
                 <span class="submetric-label">MAX RATING</span>
-                <span class="submetric-value">{{ profiles.codechef.maxRating }}</span>
+                <span v-if="profiles.codechef.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.codechef.maxRating }}</span>
               </div>
               <div class="submetric-item">
                 <span class="submetric-label">DIVISION</span>
-                <span class="submetric-value">{{ profiles.codechef.extraMetric.val }}</span>
+                <span v-if="profiles.codechef.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.codechef.extraMetric.val }}</span>
               </div>
               <div class="submetric-item">
                 <span class="submetric-label">STARS</span>
-                <span class="submetric-value">{{ profiles.codechef.thirdMetric.val }}</span>
+                <span v-if="profiles.codechef.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.codechef.thirdMetric.val }}</span>
               </div>
             </div>
           </div>
@@ -220,31 +230,36 @@
           <div class="score-card-section mb-6">
             <div class="score-meta-top">
               <div class="score-live-tag">
-                <span class="live-dot" :class="{ 'pulsing': profiles.atcoder.isLive }"></span>
-                <span class="live-text">{{ profiles.atcoder.isLive ? 'LIVE RATING' : (profiles.atcoder.isLoading ? 'SYNCING...' : 'RATING') }}</span>
+                <span class="live-dot" :class="{ 'pulsing': profiles.atcoder.isLive && !profiles.atcoder.isLoading }"></span>
+                <span class="live-text">{{ profiles.atcoder.isLoading ? 'SYNCING...' : (profiles.atcoder.isLive ? 'LIVE RATING' : 'RATING') }}</span>
               </div>
-              <span class="rank-pill" :style="{ borderColor: profiles.atcoder.rankColor, color: profiles.atcoder.rankColor }">
+              <span v-if="profiles.atcoder.isLoading" class="skeleton skeleton-pill sk-rank-pill"></span>
+              <span v-else class="rank-pill" :style="{ borderColor: profiles.atcoder.rankColor, color: profiles.atcoder.rankColor }">
                 {{ profiles.atcoder.rank }}
               </span>
             </div>
 
             <div class="score-value-display">
-              <div class="score-number">{{ profiles.atcoder.rating }}</div>
+              <div v-if="profiles.atcoder.isLoading" class="skeleton sk-score-value"></div>
+              <div v-else class="score-number">{{ profiles.atcoder.rating }}</div>
               <div class="score-sub-label">CURRENT RATING</div>
             </div>
 
             <div class="score-submetrics">
               <div class="submetric-item">
                 <span class="submetric-label">MAX RATING</span>
-                <span class="submetric-value">{{ profiles.atcoder.maxRating }}</span>
+                <span v-if="profiles.atcoder.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.atcoder.maxRating }}</span>
               </div>
               <div class="submetric-item">
                 <span class="submetric-label">CONTESTS</span>
-                <span class="submetric-value">{{ profiles.atcoder.extraMetric.val }}</span>
+                <span v-if="profiles.atcoder.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.atcoder.extraMetric.val }}</span>
               </div>
               <div class="submetric-item">
                 <span class="submetric-label">BEST PERF</span>
-                <span class="submetric-value">{{ profiles.atcoder.thirdMetric.val }}</span>
+                <span v-if="profiles.atcoder.isLoading" class="skeleton sk-submetric-val"></span>
+                <span v-else class="submetric-value">{{ profiles.atcoder.thirdMetric.val }}</span>
               </div>
             </div>
           </div>
@@ -1617,6 +1632,27 @@ onMounted(() => {
 .badge-outline {
   border: 1px solid var(--accent-gold);
   color: var(--accent-gold);
+}
+
+.sk-rank-pill {
+  display: inline-block;
+  width: 72px;
+  height: 1.45rem;
+}
+
+.sk-score-value {
+  width: 112px;
+  height: 2.8rem;
+  margin: 0 auto 0.35rem;
+  border-radius: 6px;
+}
+
+.sk-submetric-val {
+  display: inline-block;
+  width: 56px;
+  height: 0.95rem;
+  margin: 0.15rem auto 0;
+  border-radius: 3px;
 }
 
 @media (max-width: 768px) {
