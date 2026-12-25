@@ -284,44 +284,87 @@
       </div>
 
       <div class="certs-compact-grid animate-fade-up delay-100" v-fade-up>
-        <!-- Cert 1: IITM Foundation -->
+        <!-- Cert 1: Responsible & Safe AI Systems (IIITH / NPTEL) -->
         <div class="card cert-compact-card">
           <div class="cert-card-top">
             <div class="cert-issuer-badge">
-              <span class="issuer-avatar">IITM</span>
-              <span class="issuer-name">IIT Madras CODE</span>
+              <span class="issuer-avatar">IIITH</span>
+              <span class="issuer-name">IIITH &bull; NPTEL</span>
             </div>
-            <span class="cert-date-tag">Sep 2025</span>
+            <span class="cert-date-tag">Oct 2026</span>
           </div>
 
-          <h3 class="cert-title">Foundational Level in Programming and Data Science</h3>
-          <p class="cert-org text-small-caps text-gold">Indian Institute of Technology Madras</p>
+          <h3 class="cert-title">Responsible &amp; Safe AI Systems</h3>
+          <p class="cert-org text-small-caps text-gold">International Institute of Information Technology Hyderabad (IIITH)</p>
+          <div class="cert-id-tag mb-3">
+            <span class="cert-id-label">Credential ID:</span>
+            <code class="cert-id-val">NPTEL26CS145S550300096</code>
+          </div>
           <p class="cert-brief">
-            Verified credentials in Python, discrete mathematics, statistical modeling, and computational algorithmic thinking.
+            NPTEL Elite Certificate — Responsible &amp; Safe AI Systems.
           </p>
 
           <div class="cert-skills-chips">
-            <span class="c-chip">Python</span>
-            <span class="c-chip">Statistics</span>
-            <span class="c-chip">Mathematics</span>
-            <span class="c-chip">Linux Shell</span>
+            <span class="c-chip">Responsible AI</span>
+            <span class="c-chip">AI Safety</span>
+            <span class="c-chip">NPTEL Elite</span>
           </div>
 
           <div class="cert-card-bottom">
             <a 
-              href="/637b04965a35d39126daf6e8cca9143ee08fe83285676d590a3834c898f1239c.pdf" 
+              href="https://www.linkedin.com/in/aman-kumar-aka-umang/overlay/Certifications/741358219/treasury/?profileId=ACoAAFkeDi4BmRpnS136p60cOTmzUuERUEXLwJs" 
               target="_blank" 
               rel="noopener noreferrer" 
               class="btn btn-outline btn-xs"
             >
-              <span>View IITM Certificate</span>
+              <span>View Credential</span>
               <span class="btn-arrow">&#8599;</span>
             </a>
-            <span class="cert-verify-tag">&#10003; Verified PDF</span>
+            <span class="cert-verify-tag">&#10003; NPTEL Elite</span>
           </div>
         </div>
 
-        <!-- Cert 2: AI/ML for Geodata Analytics (IIRS, ISRO) -->
+        <!-- Cert 2: Applied Accelerated Artificial Intelligence (IIT Guwahati / NPTEL) -->
+        <div class="card cert-compact-card">
+          <div class="cert-card-top">
+            <div class="cert-issuer-badge">
+              <span class="issuer-avatar">IITG</span>
+              <span class="issuer-name">IIT Guwahati &bull; NPTEL</span>
+            </div>
+            <span class="cert-date-tag">Oct 2026</span>
+          </div>
+
+          <h3 class="cert-title">Applied Accelerated Artificial Intelligence</h3>
+          <p class="cert-org text-small-caps text-gold">Indian Institute of Technology, Guwahati</p>
+          <div class="cert-id-tag mb-3">
+            <span class="cert-id-label">Credential ID:</span>
+            <code class="cert-id-val">NPTEL26CS179S650301264</code>
+          </div>
+          <p class="cert-brief">
+            NPTEL Elite Certificate — Applied Accelerated Artificial Intelligence.
+          </p>
+
+          <div class="cert-skills-chips">
+            <span class="c-chip">Artificial Intelligence (AI)</span>
+            <span class="c-chip">Deep Learning</span>
+            <span class="c-chip">NPTEL Elite</span>
+          </div>
+
+          <div class="cert-card-bottom">
+            <a 
+              href="https://www.linkedin.com/in/aman-kumar-aka-umang/overlay/Certifications/727044824/treasury/?profileId=ACoAAFkeDi4BmRpnS136p60cOTmzUuERUEXLwJs" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="btn btn-outline btn-xs"
+            >
+              <span>View Credential</span>
+              <span class="btn-arrow">&#8599;</span>
+            </a>
+            <span class="cert-verify-tag">&#10003; NPTEL Elite</span>
+          </div>
+        </div>
+
+        <!-- Cert 3: AI/ML for Geodata Analytics (IIRS, ISRO) -->
         <div class="card cert-compact-card">
           <div class="cert-card-top">
             <div class="cert-issuer-badge">
@@ -359,43 +402,6 @@
               <span class="btn-arrow">&#8599;</span>
             </a>
             <span class="cert-verify-tag isro-tag">&#10003; ISRO Verified</span>
-          </div>
-        </div>
-
-        <!-- Cert 3: Words as Vectors (IIT Madras) -->
-        <div class="card cert-compact-card">
-          <div class="cert-card-top">
-            <div class="cert-issuer-badge">
-              <span class="issuer-avatar">IITM</span>
-              <span class="issuer-name">IIT Madras</span>
-            </div>
-            <span class="cert-date-tag">Completed</span>
-          </div>
-
-          <h3 class="cert-title">Words as Vectors: From Linear Algebra to Word2Vec</h3>
-          <p class="cert-org text-small-caps text-gold">Indian Institute of Technology Madras</p>
-          <p class="cert-brief">
-            Mathematical foundations of vector space models, high-dimensional linear algebra, word embeddings, continuous bag-of-words (CBOW), and Skip-gram architectures.
-          </p>
-
-          <div class="cert-skills-chips">
-            <span class="c-chip">Linear Algebra</span>
-            <span class="c-chip">Word2Vec</span>
-            <span class="c-chip">Vector Embeddings</span>
-            <span class="c-chip">NLP Fundamentals</span>
-          </div>
-
-          <div class="cert-card-bottom">
-            <a 
-              href="https://www.linkedin.com/in/aman-kumar-aka-umang/details/certifications/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="btn btn-outline btn-xs"
-            >
-              <span>View Credential</span>
-              <span class="btn-arrow">&#8599;</span>
-            </a>
-            <span class="cert-verify-tag">&#10003; IITM Verified</span>
           </div>
         </div>
       </div>

@@ -133,7 +133,7 @@
       </div>
 
       <div class="sk-timeline-list">
-        <div v-for="i in 2" :key="i" class="sk-timeline-row">
+        <div v-for="i in 3" :key="i" class="sk-timeline-row">
           <div class="sk-time-rail">
             <div class="skeleton sk-subtitle w-90"></div>
             <div class="skeleton sk-metric-label w-65"></div>

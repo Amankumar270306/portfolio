@@ -16,6 +16,11 @@
       <!-- Quick Highlights Metric Bar -->
       <div class="quick-highlights-bar animate-fade-up delay-300" v-fade-up>
         <div class="highlight-item">
+          <span class="highlight-label">CURRENT INTERNSHIP</span>
+          <span class="highlight-val text-emerald">AI &amp; ML Intern &bull; IICT</span>
+        </div>
+        <div class="highlight-divider"></div>
+        <div class="highlight-item">
           <span class="highlight-label">RESEARCH APPOINTMENT</span>
           <span class="highlight-val text-gold">Aerospace Dept &bull; AVASYA</span>
         </div>
@@ -83,7 +88,76 @@
 
       <!-- BULLET-PROOF TIMELINE STRUCTURE (Mathematically Aligned Spine & Dots) -->
       <div class="timeline-stream animate-fade-up delay-100" v-fade-up>
-        <!-- TIMELINE ITEM 1: Aerospace Department AVASYA -->
+        <!-- TIMELINE ITEM 1: IICT Winter Internship Program -->
+        <div class="timeline-row">
+          <!-- 1. Left Time Rail -->
+          <div class="t-rail-time">
+            <span class="t-date-text text-gold">Dec 2026 &mdash; Present</span>
+            <span class="t-status-label">1 mo &bull; Internship</span>
+          </div>
+
+          <!-- 2. Perfectly Centered Axis Column (Line + Dot) -->
+          <div class="t-rail-axis">
+            <div class="t-line-segment top-line"></div>
+            <div class="t-dot-node dot-green pulse-active" title="Active Internship"></div>
+            <div class="t-line-segment bottom-line"></div>
+          </div>
+
+          <!-- 3. Right Content Column (Compact Box) -->
+          <div class="t-rail-content">
+            <div 
+              class="card compact-t-card clickable-card"
+              @click="openModal('iict-internship')"
+              tabindex="0"
+              role="button"
+              aria-label="View details for AI and Machine Learning Intern at IICT"
+              @keydown.enter="openModal('iict-internship')"
+              @keydown.space.prevent="openModal('iict-internship')"
+            >
+              <div class="card-accent-bar bar-green"></div>
+              
+              <div class="c-card-top">
+                <div class="c-badges">
+                  <span class="status-indicator-badge active-badge">
+                    <span class="pulse-dot"></span> Active Internship &bull; Present
+                  </span>
+                  <span class="badge badge-grade">Internship &bull; Remote</span>
+                  <span class="badge badge-outline">New Delhi, India</span>
+                </div>
+                <span class="c-open-hint text-small-caps text-gold">
+                  <span>View Details</span>
+                  <span class="arrow-glyph">&#8599;</span>
+                </span>
+              </div>
+
+              <h3 class="c-card-title">AI and Machine Learning Intern (Winter Internship Program)</h3>
+              <div class="c-card-org">
+                <span class="org-name-gold">Indian Institute of Computing and Technology (IICT)</span>
+                <span class="org-sub-meta">&bull; New Delhi, Delhi, India &bull; Remote</span>
+              </div>
+
+              <p class="c-card-desc">
+                Selected for the 45-day Winter Internship Program in AI and Machine Learning at the Indian Institute of Computing and Technology (IICT), structured into two phases: <strong>Phase I (15 Days)</strong> structured coursework in Python for Data Science, Neural Networks, and Cyber Security, and <strong>Phase II (30 Days)</strong> practical AI/ML project development under IICT supervisors culminating in a final project report.
+              </p>
+
+              <div class="c-card-footer">
+                <div class="chips-container">
+                  <span class="chip">Python for Data Science</span>
+                  <span class="chip">Neural Networks</span>
+                  <span class="chip">Cyber Security</span>
+                  <span class="chip">AI &amp; ML</span>
+                  <span class="chip">45-Day Program</span>
+                </div>
+                <div class="inspect-text-action text-emerald text-small-caps">
+                  <span>Click to Inspect Program Phases</span>
+                  <span class="btn-arrow">&#8594;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIMELINE ITEM 2: Aerospace Department AVASYA -->
         <div class="timeline-row">
           <!-- 1. Left Time Rail -->
           <div class="t-rail-time">
@@ -376,8 +450,72 @@
             </button>
 
             <div class="modal-scroll-body">
+              <!-- MODAL 0: IICT AI & Machine Learning Winter Internship -->
+              <div v-if="activeModalId === 'iict-internship'" class="modal-content-wrap">
+                <div class="modal-badge-row mb-3">
+                  <span class="status-indicator-badge active-badge">
+                    <span class="pulse-dot"></span> Active Internship &bull; Dec 2026 &mdash; Present
+                  </span>
+                  <span class="badge badge-grade">Internship &bull; 1 mo</span>
+                  <span class="badge badge-outline">Remote &bull; New Delhi, Delhi, India</span>
+                </div>
+
+                <h2 class="modal-heading">
+                  AI and Machine Learning Intern (Winter Internship Program)
+                </h2>
+                <div class="modal-subheading text-gold text-small-caps mb-4">
+                  Indian Institute of Computing and Technology (IICT) &bull; New Delhi, India
+                </div>
+
+                <div class="modal-intro-box">
+                  <p>
+                    Selected for the <strong>45-day Winter Internship Program</strong> in AI and Machine Learning at the <strong>Indian Institute of Computing and Technology (IICT)</strong>, structured into two progressive phases combining intensive coursework with supervised hands-on project development.
+                  </p>
+                </div>
+
+                <div class="contributions-grid mt-6">
+                  <div class="modal-section-card">
+                    <div class="track-badge-row mb-2">
+                      <span class="track-tag text-small-caps text-gold">PHASE I &bull; 15 DAYS</span>
+                      <span class="badge badge-outline">Structured Coursework</span>
+                    </div>
+                    <h3 class="track-modal-title">Intensive Technical Training</h3>
+                    <p class="track-modal-desc">
+                      Focused training covering <strong>Python for Data Science</strong>, <strong>Neural Networks</strong>, and <strong>Cyber Security</strong> fundamentals to build strong applied foundations ahead of project execution.
+                    </p>
+                    <div class="chips-container mt-4">
+                      <span class="chip">Python for Data Science</span>
+                      <span class="chip">Neural Networks</span>
+                      <span class="chip">Cyber Security</span>
+                    </div>
+                  </div>
+
+                  <div class="modal-section-card">
+                    <div class="track-badge-row mb-2">
+                      <span class="track-tag text-small-caps text-gold">PHASE II &bull; 30 DAYS</span>
+                      <span class="badge badge-grade">Practical Project Work</span>
+                    </div>
+                    <h3 class="track-modal-title">Supervised AI/ML Development</h3>
+                    <p class="track-modal-desc">
+                      Hands-on AI/ML project development under the mentorship of <strong>IICT supervisors</strong>, culminating in a comprehensive final project report.
+                    </p>
+                    <div class="chips-container mt-4">
+                      <span class="chip">AI/ML Engineering</span>
+                      <span class="chip">Mentored Project</span>
+                      <span class="chip">Final Project Report</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="modal-actions-bar mt-8">
+                  <button class="btn btn-gold btn-sm" @click="closeModal">
+                    <span>Close Details</span>
+                  </button>
+                </div>
+              </div>
+
               <!-- MODAL 1: Aerospace Department AVASYA Research -->
-              <div v-if="activeModalId === 'avasya-aerospace'" class="modal-content-wrap">
+              <div v-else-if="activeModalId === 'avasya-aerospace'" class="modal-content-wrap">
                 <div class="modal-badge-row mb-3">
                   <span class="status-indicator-badge active-badge">
                     <span class="pulse-dot"></span> Active Research Member &bull; Oct 2026 &mdash; Present
@@ -984,10 +1122,19 @@ onUnmounted(() => {
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
   animation: pulse-node 2.2s infinite;
 }
+.dot-green.pulse-active {
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+  animation: pulse-node-emerald 2.2s infinite;
+}
 @keyframes pulse-node {
   0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
   70% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
   100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+@keyframes pulse-node-emerald {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 /* Column 3: Compact Content Box Rail */
